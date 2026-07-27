@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anamnese Parental</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1A2E4A;
+    --gold: #B8922A;
+    --white: #FFFFFF;
+    --gray: #555555;
+    --light-gray: #F4F4F2;
+  }
+  body {
+    font-family: 'Calibri', 'Segoe UI', sans-serif;
+    background: var(--light-gray);
+    color: var(--navy);
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 2px 14px rgba(26,46,74,0.10);
+    overflow: hidden;
+  }
+  header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 34px 28px 26px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: bold;
+    font-size: 26px;
+    margin-bottom: 6px;
+  }
+  header p {
+    color: var(--gold);
+    font-style: italic;
+    font-size: 15px;
+  }
+  .intro {
+    padding: 24px 28px 6px;
+    font-size: 15px;
+    color: var(--gray);
+  }
+  .intro strong { color: var(--navy); }
+  form { padding: 6px 28px 28px; }
+  .section {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 2px solid var(--light-gray);
+  }
+  .section h2 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 4px;
+  }
+  .section .sub {
+    font-size: 13px;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .field { margin-bottom: 18px; }
+  label {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  .hint {
+    font-size: 12.5px;
+    color: var(--gray);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 6px;
+    display: block;
+  }
+  input[type="text"], input[type="date"], input[type="number"], textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d8d8d8;
+    border-radius: 6px;
+    font-family: 'Calibri', sans-serif;
+    font-size: 14.5px;
+    background: var(--white);
+    color: var(--navy);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .radio-group, .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .radio-option, .check-option {
+    flex: 1 1 auto;
+    min-width: 90px;
+  }
+  .radio-option input, .check-option input { width: auto; margin-right: 6px; }
+  .radio-option label, .check-option label {
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+    background: var(--light-gray);
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .radio-option input:checked + label, .check-option input:checked + label {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .conditional {
+    margin-top: 10px;
+    padding-left: 14px;
+    border-left: 2px solid var(--gold);
+    display: none;
+  }
+  .conditional.active { display: block; }
+  button {
+    width: 100%;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  button:active { background: var(--gold); }
+  .success {
+    display: none;
+    text-align: center;
+    padding: 60px 28px;
+  }
+  .success.active { display: block; }
+  .success h2 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .success p { color: var(--gray); font-size: 15px; }
+  footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 12px;
+    color: var(--gray);
+    background: var(--light-gray);
+  }
+  footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Anamnese Parental — Avaliação Neuropsicológica</h1>
+    <p>Informações de desenvolvimento e histórico</p>
+  </header>
+
+  <div class="intro">
+    Este formulário reúne informações sobre a gestação, o desenvolvimento e a rotina do paciente desde os primeiros anos de vida. Não existem respostas certas ou erradas: quanto mais detalhada e sincera for sua resposta, mais precisa será a avaliação. Reserve cerca de <strong>20 a 30 minutos</strong> para preencher com calma. Todas as informações são sigilosas.
+  </div>
+
+  <form id="anamneseForm">
+
+    <div class="section">
+      <h2>1. Identificação</h2>
+      <div class="field">
+        <label>Nome do paciente</label>
+        <input type="text" name="nome_paciente" required>
+      </div>
+      <div class="field">
+        <label>Nome do respondente</label>
+        <input type="text" name="nome_respondente" required>
+      </div>
+      <div class="field">
+        <label>Grau de parentesco com o paciente</label>
+        <input type="text" name="parentesco" placeholder="Ex: mãe, pai, responsável" required>
+      </div>
+      <div class="field">
+        <label>Data de nascimento do paciente</label>
+        <input type="date" name="data_nascimento_paciente" required>
+      </div>
+      <div class="field">
+        <label>Data do preenchimento</label>
+        <input type="date" name="data_preenchimento" required>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>2. Gestação e parto</h2>
+      <span class="sub">Informações sobre a gravidez e o nascimento</span>
+
+      <div class="field">
+        <label>A gestação foi planejada?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="g1" name="gestacao_planejada" value="Sim"><label for="g1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="g2" name="gestacao_planejada" value="Não"><label for="g2">Não</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Houve intercorrências durante a gestação?</label>
+        <span class="hint">Ex: infecções, hipertensão, diabetes gestacional, uso de medicações, estresse intenso</span>
+        <textarea name="intercorrencias_gestacao" placeholder="Descreva ou escreva 'nenhuma'"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Tipo de parto</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="p1" name="tipo_parto" value="Normal"><label for="p1">Normal</label></div>
+          <div class="radio-option"><input type="radio" id="p2" name="tipo_parto" value="Cesárea"><label for="p2">Cesárea</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>O parto foi a termo (entre 37 e 42 semanas) ou prematuro?</label>
+        <input type="text" name="termo_parto" placeholder="Ex: a termo, prematuro de 34 semanas">
+      </div>
+
+      <div class="field">
+        <label>Houve intercorrências no parto ou logo após o nascimento?</label>
+        <span class="hint">Ex: falta de oxigênio, icterícia, precisou de UTI neonatal, choro tardio</span>
+        <textarea name="intercorrencias_parto" placeholder="Descreva ou escreva 'nenhuma'"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>3. Desenvolvimento motor</h2>
+      <div class="field">
+        <label>Com quantos meses o paciente sustentou a cabeça, sentou sem apoio e engatinhou?</label>
+        <input type="text" name="marcos_motores_iniciais" placeholder="Ex: cabeça 3m, sentou 6m, engatinhou 9m">
+      </div>
+      <div class="field">
+        <label>Com quantos meses o paciente começou a andar sozinho?</label>
+        <input type="text" name="idade_andar">
+      </div>
+      <div class="field">
+        <label>Você notou alguma dificuldade motora na infância?</label>
+        <span class="hint">Ex: quedas frequentes, dificuldade com coordenação, andar na ponta dos pés</span>
+        <textarea name="dificuldades_motoras" placeholder="Descreva ou escreva 'nenhuma'"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>4. Desenvolvimento de linguagem</h2>
+      <div class="field">
+        <label>Com quantos meses/anos o paciente disse as primeiras palavras com sentido?</label>
+        <input type="text" name="idade_primeiras_palavras">
+      </div>
+      <div class="field">
+        <label>Com quantos anos o paciente começou a formar frases?</label>
+        <input type="text" name="idade_frases">
+      </div>
+      <div class="field">
+        <label>Houve atraso na fala em algum momento?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="a1" name="atraso_fala" value="Sim" onchange="toggleConditional('cond_atraso', true)"><label for="a1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="a2" name="atraso_fala" value="Não" onchange="toggleConditional('cond_atraso', false)"><label for="a2">Não</label></div>
+        </div>
+        <div class="conditional" id="cond_atraso">
+          <textarea name="detalhe_atraso_fala" placeholder="Descreva o atraso e se houve acompanhamento (fono, etc)"></textarea>
+        </div>
+      </div>
+      <div class="field">
+        <label>O paciente já falou palavras ou frases e depois parou de usá-las (regressão de linguagem)?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="r1" name="regressao_linguagem" value="Sim"><label for="r1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="r2" name="regressao_linguagem" value="Não"><label for="r2">Não</label></div>
+          <div class="radio-option"><input type="radio" id="r3" name="regressao_linguagem" value="Não sei"><label for="r3">Não sei</label></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Como é a fala do paciente hoje?</label>
+        <span class="hint">Ex: entonação diferente, fala muito formal para a idade, dificuldade com piadas ou ironia</span>
+        <textarea name="fala_atual" placeholder="Descreva"></textarea>
+      </div>
+      <div class="field">
+        <label>O paciente repete frases de vídeos, desenhos, filmes ou jogos fora de contexto, ou repete o que a outra pessoa acabou de falar?</label>
+        <span class="hint">Isso é chamado de ecolalia e pode acontecer na hora (imediata) ou dias/semanas depois (tardia)</span>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="ec1" name="ecolalia" value="Sim, com frequência" onchange="toggleConditional('cond_ecolalia', true)"><label for="ec1">Sim, com frequência</label></div>
+          <div class="radio-option"><input type="radio" id="ec2" name="ecolalia" value="Às vezes" onchange="toggleConditional('cond_ecolalia', true)"><label for="ec2">Às vezes</label></div>
+          <div class="radio-option"><input type="radio" id="ec3" name="ecolalia" value="Não" onchange="toggleConditional('cond_ecolalia', false)"><label for="ec3">Não</label></div>
+        </div>
+        <div class="conditional" id="cond_ecolalia">
+          <textarea name="detalhe_ecolalia" placeholder="Descreva um exemplo, se possível"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>5. Primeira infância: comportamento e interesses</h2>
+      <div class="field">
+        <label>Na primeira infância (até os 5 anos), o paciente tinha algum destes comportamentos?</label>
+        <div class="check-group">
+          <div class="check-option"><input type="checkbox" id="c1" name="comportamentos_infancia" value="Alinhava objetos/brinquedos"><label for="c1">Alinhava objetos/brinquedos</label></div>
+          <div class="check-option"><input type="checkbox" id="c2" name="comportamentos_infancia" value="Girava sobre si mesmo ou balançava o corpo"><label for="c2">Girava/balançava o corpo</label></div>
+          <div class="check-option"><input type="checkbox" id="c3" name="comportamentos_infancia" value="Batia ou balançava as mãos (flapping)"><label for="c3">Balançava as mãos</label></div>
+          <div class="check-option"><input type="checkbox" id="c4" name="comportamentos_infancia" value="Resistência forte a mudanças de rotina"><label for="c4">Resistia a mudanças de rotina</label></div>
+          <div class="check-option"><input type="checkbox" id="c5" name="comportamentos_infancia" value="Interesse intenso e fixo por um assunto/objeto"><label for="c5">Interesse fixo e intenso</label></div>
+          <div class="check-option"><input type="checkbox" id="c6" name="comportamentos_infancia" value="Pouco interesse em brincar com outras crianças"><label for="c6">Pouco interesse em outras crianças</label></div>
+          <div class="check-option"><input type="checkbox" id="c7" name="comportamentos_infancia" value="Nenhum dos anteriores"><label for="c7">Nenhum dos anteriores</label></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Quais eram os brinquedos ou brincadeiras favoritas do paciente quando criança?</label>
+        <textarea name="brincadeiras_favoritas"></textarea>
+      </div>
+      <div class="field">
+        <label>O paciente costumava brincar de faz de conta (encenar histórias, imaginar personagens)?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="fc1" name="faz_de_conta" value="Sim, com frequência"><label for="fc1">Sim, com frequência</label></div>
+          <div class="radio-option"><input type="radio" id="fc2" name="faz_de_conta" value="Pouco ou raramente"><label for="fc2">Pouco ou raramente</label></div>
+          <div class="radio-option"><input type="radio" id="fc3" name="faz_de_conta" value="Não"><label for="fc3">Não</label></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>O paciente imitava gestos, sons ou ações dos adultos quando pequeno?</label>
+        <span class="hint">Ex: dar tchau, bater palmas, imitar sons de animais ou ações do dia a dia</span>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="im1" name="imitacao" value="Sim, com frequência"><label for="im1">Sim, com frequência</label></div>
+          <div class="radio-option"><input type="radio" id="im2" name="imitacao" value="Pouco ou raramente"><label for="im2">Pouco ou raramente</label></div>
+          <div class="radio-option"><input type="radio" id="im3" name="imitacao" value="Não sei"><label for="im3">Não sei</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>5.1 Atenção compartilhada e resposta social precoce</h2>
+      <span class="sub">Itens considerados os mais discriminativos para TEA na literatura científica</span>
+
+      <div class="field">
+        <label>Quando pequeno, o paciente respondia rapidamente ao ser chamado pelo nome?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="rn1" name="resposta_nome" value="Sim, normalmente"><label for="rn1">Sim, normalmente</label></div>
+          <div class="radio-option"><input type="radio" id="rn2" name="resposta_nome" value="Demorava ou parecia não ouvir"><label for="rn2">Demorava/parecia não ouvir</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>O paciente trazia objetos ou apontava para coisas só para mostrar a você, pelo prazer de compartilhar (não para pedir algo)?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="ac1" name="atencao_compartilhada" value="Sim, com frequência"><label for="ac1">Sim, com frequência</label></div>
+          <div class="radio-option"><input type="radio" id="ac2" name="atencao_compartilhada" value="Pouco ou raramente"><label for="ac2">Pouco ou raramente</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Quando alguém apontava para algo, o paciente olhava na direção apontada?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="ol1" name="acompanha_olhar" value="Sim"><label for="ol1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="ol2" name="acompanha_olhar" value="Não ou raramente"><label for="ol2">Não ou raramente</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>O paciente costuma compartilhar conquistas ou alegrias espontaneamente com você (mostrar um desenho, contar algo bom que aconteceu)?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="cq1" name="compartilha_conquistas" value="Sim"><label for="cq1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="cq2" name="compartilha_conquistas" value="Raramente"><label for="cq2">Raramente</label></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>O paciente percebe quando alguém está triste ou chateado, e tenta confortar essa pessoa?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="em1" name="empatia_consolo" value="Sim, costuma perceber e confortar"><label for="em1">Sim, percebe e conforta</label></div>
+          <div class="radio-option"><input type="radio" id="em2" name="empatia_consolo" value="Percebe, mas não sabe como agir"><label for="em2">Percebe, mas não age</label></div>
+          <div class="radio-option"><input type="radio" id="em3" name="empatia_consolo" value="Geralmente não percebe"><label for="em3">Geralmente não percebe</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>6. Alimentação</h2>
+      <div class="field">
+        <label>O paciente tem ou teve seletividade alimentar?</label>
+        <span class="hint">Ex: come poucos tipos de alimento, recusa por textura, cor ou cheiro, come sempre a mesma coisa</span>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="s1" name="seletividade_alimentar" value="Sim" onchange="toggleConditional('cond_alimentacao', true)"><label for="s1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="s2" name="seletividade_alimentar" value="Não" onchange="toggleConditional('cond_alimentacao', false)"><label for="s2">Não</label></div>
+        </div>
+        <div class="conditional" id="cond_alimentacao">
+          <textarea name="detalhe_seletividade" placeholder="Descreva os alimentos evitados e os motivos, se souber"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>7. Sensorialidade</h2>
+      <div class="field">
+        <label>O paciente reage de forma muito intensa (positiva ou negativa) a algum destes estímulos?</label>
+        <div class="check-group">
+          <div class="check-option"><input type="checkbox" id="se1" name="sensorial" value="Sons/barulhos"><label for="se1">Sons/barulhos</label></div>
+          <div class="check-option"><input type="checkbox" id="se2" name="sensorial" value="Luzes"><label for="se2">Luzes</label></div>
+          <div class="check-option"><input type="checkbox" id="se3" name="sensorial" value="Texturas de roupa/tecido"><label for="se3">Texturas de roupa</label></div>
+          <div class="check-option"><input type="checkbox" id="se4" name="sensorial" value="Cheiros"><label for="se4">Cheiros</label></div>
+          <div class="check-option"><input type="checkbox" id="se5" name="sensorial" value="Toque/contato físico"><label for="se5">Toque/contato físico</label></div>
+          <div class="check-option"><input type="checkbox" id="se6" name="sensorial" value="Dor (muito mais ou muito menos sensível)"><label for="se6">Sensibilidade à dor</label></div>
+          <div class="check-option"><input type="checkbox" id="se7" name="sensorial" value="Nenhum dos anteriores"><label for="se7">Nenhum dos anteriores</label></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Pode dar exemplos das reações mais fortes que você já observou?</label>
+        <textarea name="exemplos_sensorial"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>8. Sono</h2>
+      <div class="field">
+        <label>Como é o sono do paciente atualmente?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="sn1" name="qualidade_sono" value="Bom, sem dificuldades"><label for="sn1">Bom</label></div>
+          <div class="radio-option"><input type="radio" id="sn2" name="qualidade_sono" value="Com dificuldades"><label for="sn2">Com dificuldades</label></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Se houver dificuldades, descreva</label>
+        <span class="hint">Ex: demora para dormir, acorda à noite, sono agitado, pesadelos, precisa de rotina rígida para dormir</span>
+        <textarea name="detalhe_sono"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>9. Comunicação social e amizades</h2>
+      <div class="field">
+        <label>Como o paciente interage com outras crianças/adolescentes hoje?</label>
+        <textarea name="interacao_social" placeholder="Ex: tem poucos amigos, prefere ficar sozinho, tem dificuldade em iniciar conversas, é muito sociável"></textarea>
+      </div>
+      <div class="field">
+        <label>O paciente costuma manter contato visual ao conversar?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="cv1" name="contato_visual" value="Sim, normalmente"><label for="cv1">Sim, normalmente</label></div>
+          <div class="radio-option"><input type="radio" id="cv2" name="contato_visual" value="Pouco ou evita"><label for="cv2">Pouco ou evita</label></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>O paciente parece ter dificuldade em entender piadas, ironias ou expressões figuradas?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="ir1" name="dificuldade_ironia" value="Sim"><label for="ir1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="ir2" name="dificuldade_ironia" value="Não"><label for="ir2">Não</label></div>
+          <div class="radio-option"><input type="radio" id="ir3" name="dificuldade_ironia" value="Às vezes"><label for="ir3">Às vezes</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>10. Rotina e comportamentos repetitivos</h2>
+      <div class="field">
+        <label>O paciente tem rotinas ou rituais que precisam ser sempre feitos da mesma forma?</label>
+        <textarea name="rotinas_rigidas" placeholder="Descreva ou escreva 'não'"></textarea>
+      </div>
+      <div class="field">
+        <label>Como o paciente reage quando um plano muda de forma inesperada?</label>
+        <textarea name="reacao_mudancas"></textarea>
+      </div>
+      <div class="field">
+        <label>Existe algum tema ou assunto que o paciente pesquisa, fala ou pensa com muita frequência e intensidade?</label>
+        <span class="hint">Considere se esse interesse atrapalha outras atividades ou o funcionamento no dia a dia</span>
+        <textarea name="interesse_atual_intenso"></textarea>
+      </div>
+      <div class="field">
+        <label>Atualmente o paciente apresenta algum movimento repetitivo?</label>
+        <span class="hint">Ex: balançar mãos ou corpo, mexer em objetos de forma repetitiva, andar em círculos, vocalizações repetitivas</span>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="mr1" name="movimentos_repetitivos_atual" value="Sim" onchange="toggleConditional('cond_mov', true)"><label for="mr1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="mr2" name="movimentos_repetitivos_atual" value="Não" onchange="toggleConditional('cond_mov', false)"><label for="mr2">Não</label></div>
+        </div>
+        <div class="conditional" id="cond_mov">
+          <textarea name="detalhe_movimentos" placeholder="Descreva, e em quais situações costuma acontecer (ex: quando ansioso, empolgado, entediado)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>10.1 Regulação emocional</h2>
+      <span class="sub">Como o paciente lida com frustração, ansiedade e mudanças</span>
+
+      <div class="field">
+        <label>O paciente tem crises de choro intenso, gritos, agressividade ou momentos de "desligar" completamente (não responder, parecer ausente)?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="cr1" name="crises_emocionais" value="Sim" onchange="toggleConditional('cond_crises', true)"><label for="cr1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="cr2" name="crises_emocionais" value="Não" onchange="toggleConditional('cond_crises', false)"><label for="cr2">Não</label></div>
+        </div>
+        <div class="conditional" id="cond_crises">
+          <textarea name="detalhe_crises" placeholder="Descreva a frequência, os gatilhos mais comuns e como costuma passar"></textarea>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>O que costuma ajudar o paciente a se acalmar nesses momentos?</label>
+        <textarea name="estrategias_acalmar"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Já houve episódios de autolesão (se machucar de propósito)?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="al1" name="autolesao" value="Sim"><label for="al1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="al2" name="autolesao" value="Não"><label for="al2">Não</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>10.2 Comportamento social em diferentes ambientes</h2>
+      <span class="sub">Relevante especialmente em adolescentes com perfis mais sutis</span>
+
+      <div class="field">
+        <label>O comportamento do paciente em casa é muito diferente do comportamento dele na escola ou com outras pessoas?</label>
+        <span class="hint">Ex: mais controlado/quieto fora de casa e mais explosivo ou "solto" em casa</span>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="dc1" name="diferenca_ambientes" value="Sim, bem diferente" onchange="toggleConditional('cond_dif_amb', true)"><label for="dc1">Sim, bem diferente</label></div>
+          <div class="radio-option"><input type="radio" id="dc2" name="diferenca_ambientes" value="Parecido nos dois ambientes" onchange="toggleConditional('cond_dif_amb', false)"><label for="dc2">Parecido nos dois ambientes</label></div>
+        </div>
+        <div class="conditional" id="cond_dif_amb">
+          <textarea name="detalhe_diferenca_ambientes" placeholder="Descreva a diferença"></textarea>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Ele parece ficar exausto ou precisa de um tempo sozinho depois de atividades sociais (escola, festas, passeios)?</label>
+        <div class="radio-group">
+          <div class="radio-option"><input type="radio" id="ex1" name="exaustao_social" value="Sim"><label for="ex1">Sim</label></div>
+          <div class="radio-option"><input type="radio" id="ex2" name="exaustao_social" value="Não"><label for="ex2">Não</label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>11. Histórico escolar</h2>
+      <div class="field">
+        <label>Como é o desempenho acadêmico do paciente?</label>
+        <textarea name="desempenho_escolar"></textarea>
+      </div>
+      <div class="field">
+        <label>Já houve relatos da escola sobre comportamento, socialização ou aprendizagem?</label>
+        <textarea name="relatos_escola" placeholder="Descreva ou escreva 'nenhum'"></textarea>
+      </div>
+      <div class="field">
+        <label>O paciente já sofreu bullying ou dificuldade significativa de relacionamento na escola?</label>
+        <textarea name="bullying_escola" placeholder="Descreva ou escreva 'não'"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>12. Histórico familiar</h2>
+      <span class="sub">&nbsp;</span>
+      <div class="field">
+        <label>Há casos de TEA, TDAH, ansiedade, depressão ou outras condições neuropsiquiátricas na família?</label>
+        <span class="hint">Considere pais, irmãos, tios e avós</span>
+        <textarea name="historico_familiar" placeholder="Descreva ou escreva 'nenhum conhecido'"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>13. Saúde médica e acompanhamentos</h2>
+      <div class="field">
+        <label>O paciente tem alguma condição médica diagnosticada?</label>
+        <span class="hint">Ex: epilepsia/convulsões, problemas gastrointestinais frequentes, alergias, condições genéticas</span>
+        <textarea name="condicoes_medicas" placeholder="Descreva ou escreva 'nenhuma'"></textarea>
+      </div>
+      <div class="field">
+        <label>Usa alguma medicação atualmente?</label>
+        <textarea name="medicacoes_atuais" placeholder="Descreva ou escreva 'nenhuma'"></textarea>
+      </div>
+      <div class="field">
+        <label>Já fez ou faz acompanhamento com fonoaudiólogo, terapeuta ocupacional, psicólogo ou outro profissional?</label>
+        <textarea name="acompanhamentos_previos" placeholder="Descreva ou escreva 'nenhum'"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>14. Autonomia no dia a dia</h2>
+      <div class="field">
+        <label>Como está a autonomia do paciente para atividades do dia a dia, considerando a idade dele?</label>
+        <span class="hint">Ex: higiene pessoal, organizar seus próprios materiais e pertences, cumprir uma rotina sem lembretes constantes</span>
+        <textarea name="autonomia_avds"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>15. Pontos fortes</h2>
+      <div class="field">
+        <label>Quais são as maiores qualidades, habilidades ou talentos do paciente?</label>
+        <span class="hint">Ex: memória excelente para determinados assuntos, honestidade, senso de justiça, criatividade, foco intenso em áreas de interesse</span>
+        <textarea name="pontos_fortes"></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>16. Observações finais</h2>
+      <div class="field">
+        <label>Existe algo mais que você considere importante contar sobre o desenvolvimento ou o momento atual do paciente?</label>
+        <textarea name="observacoes_finais"></textarea>
+      </div>
+    </div>
+
+    <button type="submit">Enviar respostas</button>
+  </form>
+
+  <div class="success" id="successMessage">
+    <h2>Obrigada por preencher!</h2>
+    <p>Suas respostas foram registradas com sucesso e serão analisadas com atenção como parte da avaliação neuropsicológica do paciente.</p>
+  </div>
+
+  <footer>
+    <strong>Lívia Carvalho Pires Melo</strong> — Psicóloga e Neuropsicóloga | CRP 11-04802<br>
+    Este conteúdo é confidencial e destinado exclusivamente à avaliação clínica em curso.
+  </footer>
+
+</div>
+
+<script>
+  // ATENÇÃO: substituir pela URL do Apps Script antes de publicar
+  const SCRIPT_URL = "COLE_AQUI_O_ENDPOINT_DO_APPS_SCRIPT";
+
+  function toggleConditional(id, show) {
+    const el = document.getElementById(id);
+    if (show) { el.classList.add('active'); }
+    else { el.classList.remove('active'); }
+  }
+
+  document.getElementById('anamneseForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const data = {};
+    formData.forEach((value, key) => {
+      if (data[key]) {
+        data[key] = data[key] + "; " + value;
+      } else {
+        data[key] = value;
+      }
+    });
+    data['timestamp'] = new Date().toISOString();
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    setTimeout(function() {
+      form.style.display = 'none';
+      document.querySelector('.intro').style.display = 'none';
+      document.getElementById('successMessage').classList.add('active');
+    }, 800);
+  });
+</script>
+
+</body>
+</html>
